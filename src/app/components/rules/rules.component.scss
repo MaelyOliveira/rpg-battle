@@ -1,0 +1,20 @@
+
+.card {
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.health-example-high {
+  width: 80%;
+}
+
+.health-example-medium {
+  width: 40%;
+}
+
+.health-example-low {
+  width: 15%;
+}

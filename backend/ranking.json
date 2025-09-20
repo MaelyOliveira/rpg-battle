@@ -1,0 +1,173 @@
+[
+  {
+    "id": 1758302065852,
+    "playerName": "teste",
+    "points": 1732,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 3,
+    "healthRemaining": 75.5,
+    "date": "2025-09-19T17:14:25.852Z"
+  },
+  {
+    "id": 1758302594475,
+    "playerName": "teste",
+    "points": 1760,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 6,
+    "healthRemaining": 90,
+    "date": "2025-09-19T17:23:14.475Z"
+  },
+  {
+    "id": 1758303890578,
+    "playerName": "teste",
+    "points": 1625,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 5,
+    "healthRemaining": 60,
+    "date": "2025-09-19T17:44:50.578Z"
+  },
+  {
+    "id": 1758304608483,
+    "playerName": "a",
+    "points": 1667,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 4,
+    "healthRemaining": 65.5,
+    "date": "2025-09-19T17:56:48.483Z"
+  },
+  {
+    "id": 1758304967281,
+    "playerName": "a",
+    "points": 1637,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 6,
+    "healthRemaining": 65.5,
+    "date": "2025-09-19T18:02:47.281Z"
+  },
+  {
+    "id": 1758308752088,
+    "playerName": "teste",
+    "points": 1602,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 5,
+    "healthRemaining": 55.5,
+    "date": "2025-09-19T19:05:52.088Z"
+  },
+  {
+    "id": 1758311870348,
+    "playerName": "a",
+    "points": 1732,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 3,
+    "healthRemaining": 75.5,
+    "date": "2025-09-19T19:57:50.348Z"
+  },
+  {
+    "id": 1758311904384,
+    "playerName": "gds",
+    "points": 1755,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 3,
+    "healthRemaining": 80,
+    "date": "2025-09-19T19:58:24.384Z"
+  },
+  {
+    "id": 1758312514969,
+    "playerName": "a",
+    "points": 1740,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 3,
+    "healthRemaining": 80,
+    "date": "2025-09-19T20:08:34.969Z"
+  },
+  {
+    "id": 1758312670867,
+    "playerName": "f3eqas",
+    "points": 1610,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 4,
+    "healthRemaining": 58,
+    "date": "2025-09-19T20:11:10.868Z"
+  },
+  {
+    "id": 1758312909996,
+    "playerName": "321321321",
+    "points": 1670,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 4,
+    "healthRemaining": 70,
+    "date": "2025-09-19T20:15:09.996Z"
+  },
+  {
+    "id": 1758312924053,
+    "playerName": "s",
+    "points": 1725,
+    "enemy": "Ninja Vermelho",
+    "turnsUsed": 4,
+    "healthRemaining": 61,
+    "date": "2025-09-19T20:15:24.053Z"
+  },
+  {
+    "id": 1758313795784,
+    "playerName": "teste",
+    "points": 700,
+    "enemy": "Ninja Vermelho",
+    "turnsUsed": 10,
+    "healthRemaining": 7,
+    "date": "2025-09-19T20:29:55.784Z"
+  },
+  {
+    "id": 1758316451069,
+    "playerName": "dsa",
+    "points": 1545,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 11,
+    "healthRemaining": 17,
+    "date": "2025-09-19T21:14:11.069Z"
+  },
+  {
+    "id": 1758322038410,
+    "playerName": "teste",
+    "points": 1181,
+    "enemy": "Ninja Vermelho",
+    "turnsUsed": 11,
+    "healthRemaining": 13,
+    "date": "2025-09-19T22:47:18.410Z"
+  },
+  {
+    "id": 1758327229852,
+    "playerName": "teste",
+    "points": 1200,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 10,
+    "healthRemaining": 12,
+    "date": "2025-09-20T00:13:49.852Z"
+  },
+  {
+    "id": 1758327457760,
+    "playerName": "teste",
+    "points": 2000,
+    "enemy": "Ninja Azul",
+    "turnsUsed": 10,
+    "healthRemaining": 20,
+    "date": "2025-09-20T00:17:37.760Z"
+  },
+  {
+    "id": 1758328035485,
+    "playerName": "teste",
+    "points": 1000,
+    "enemy": "Ninja Vermelho",
+    "turnsUsed": 10,
+    "healthRemaining": 10,
+    "date": "2025-09-20T00:27:15.485Z"
+  },
+  {
+    "id": 1758331139022,
+    "playerName": "nunu",
+    "points": 1833,
+    "enemy": "Ninja Vermelho",
+    "turnsUsed": 12,
+    "healthRemaining": 22,
+    "date": "2025-09-20T01:18:59.022Z"
+  }
+]

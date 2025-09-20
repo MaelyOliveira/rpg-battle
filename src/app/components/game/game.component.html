@@ -1,0 +1,303 @@
+<div *ngIf="gameState === 'setup'" class="container-fluid bg-cream min-vh-100 py-2">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-lg border-0">
+          <div class="card-header bg-header text-white text-center py-3">
+          <h1 class="h2 mb-0">Batalha FPF</h1>
+        </div>
+
+        <div class="card-body p-4">
+          <h2 class="text-center page-title mb-4">Preparar Batalha</h2>
+
+          <div class="mb-4 justify-content-center">
+            <label for="playerName" class="form-label fw-bold">Nome do Jogador:</label>
+            <input
+              type="text"
+              id="playerName"
+              [(ngModel)]="playerName"
+              class="form-control form-control-lg text-center"
+              placeholder="Digite seu nome"
+              maxlength="20">
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold">Escolha seu Inimigo:</label>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="card h-100 border-primary enemy-card"
+                     [class.border-primary]="selectedEnemy === 'blue'"
+                     [class.bg-primary]="selectedEnemy === 'blue'"
+                     [class.bg-opacity-10]="selectedEnemy === 'blue'"
+                     [class.shadow]="selectedEnemy === 'blue'"
+                     (click)="selectedEnemy = 'blue'"
+                     [style.box-shadow]="selectedEnemy === 'blue' ? '0 0 15px rgba(13, 110, 253, 0.4)' : null">
+                  <div class="card-body text-center">
+                    <img src="assets/images/blue_idle.png" alt="Ninja Azul"
+                         class="img-fluid mb-3 enemy-image">
+                    <h5 class="card-title">Ninja Azul</h5>
+                    <p class="card-text">
+                      Vida: 100
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card h-100 border-danger enemy-card"
+                     [class.border-danger]="selectedEnemy === 'red'"
+                     [class.bg-danger]="selectedEnemy === 'red'"
+                     [class.bg-opacity-10]="selectedEnemy === 'red'"
+                     [class.shadow]="selectedEnemy === 'red'"
+                     (click)="selectedEnemy = 'red'"
+                     [style.box-shadow]="selectedEnemy === 'red' ? '0 0 15px rgba(220, 53, 69, 0.4)' : null">
+                  <div class="card-body text-center">
+                    <img src="assets/images/red_idle.png" alt="Ninja Vermelho"
+                         class="img-fluid mb-3 enemy-image">
+                    <h5 class="card-title">Ninja Vermelho</h5>
+                    <p class="card-text">
+                      Vida: 100
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button class="btn btn-success btn-lg px-5"
+                    (click)="startBattle()"
+                    [disabled]="!playerName.trim()">
+              Iniciar Batalha
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="gameState === 'battle' && battleState" class="container-fluid bg-cream min-vh-100 py-2">
+  <div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+      <div class="card shadow-lg border-0 mb-4">
+        <div class="card-header bg-header text-white text-center py-3">
+          <h1 class="h3 mb-0">Batalha FPF</h1>
+        </div>
+
+        <div class="card-body p-4">
+          <div class="row align-items-center">
+            <div class="col-md-5">
+              <div class="text-center">
+                <h4 class="text-header mb-3">{{ battleState.player.name }}</h4>
+                <div class="mb-5">
+                  <div class="progress health-progress">
+                    <div class="progress-bar"
+                         [class]="getHealthBarClass(playerHealthPercent)"
+                         [style.width.%]="playerHealthPercent"
+                         [attr.aria-valuenow]="playerHealthPercent"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+                      {{ battleState.player.currentHealth }}/{{ battleState.player.maxHealth }}
+                    </div>
+                  </div>
+                </div>
+                <div class="position-relative d-flex justify-content-center">
+                  <img [src]="getPlayerSprite()"
+                       alt="Jogador"
+                       class="img-fluid sprite-image player-sprite"
+                       [class.shake]="battleState.player.sprite.current === 'hurt'"
+                       [class.pulse]="battleState.player.sprite.current === 'attack'">
+
+                  <div class="position-absolute w-100 text-center floating-numbers-container">
+                    <div *ngFor="let number of playerNumbers"
+                         class="fw-bold floating-number"
+                         [class.text-danger]="number.type === 'damage'"
+                         [class.text-success]="number.type === 'heal'">
+                      <span *ngIf="number.type === 'damage'">-{{ number.value }}</span>
+                      <span *ngIf="number.type === 'heal'">+{{ number.value }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-2 text-center">
+              <div class="p-3">
+                <div class="mb-2">
+                  <small class="badge bg-secondary">Turno {{ battleState.turnNumber }}</small>
+                </div>
+                <h2 class="text-warning mb-2">VS</h2>
+                <div *ngIf="!isProcessingTurn" class="small">
+                  <span *ngIf="battleState.currentTurn === 'player'" class="badge bg-success">Seu Turno</span>
+                  <span *ngIf="battleState.currentTurn === 'enemy'" class="badge bg-danger">Turno Inimigo</span>
+                </div>
+                <div *ngIf="isProcessingTurn" class="small">
+                  <span class="badge bg-info">Processando...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-5">
+              <div class="text-center">
+                <h4 class="text-header mb-3">{{ battleState.enemy.name }}</h4>
+                <div class="mb-5">
+                  <div class="progress health-progress">
+                    <div class="progress-bar"
+                         [class]="getHealthBarClass(enemyHealthPercent)"
+                         [style.width.%]="enemyHealthPercent"
+                         [attr.aria-valuenow]="enemyHealthPercent"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+                      {{ battleState.enemy.currentHealth }}/{{ battleState.enemy.maxHealth }}
+                    </div>
+                  </div>
+                </div>
+                <div class="position-relative d-flex justify-content-center">
+                  <img [src]="getEnemySprite()"
+                       alt="Inimigo"
+                       class="img-fluid sprite-image"
+                       [class.shake]="battleState.enemy.sprite.current === 'hurt'"
+                       [class.pulse]="battleState.enemy.sprite.current === 'attack'">
+
+                  <div class="position-absolute w-100 text-center floating-numbers-container">
+                    <div *ngFor="let number of enemyNumbers"
+                         class="fw-bold floating-number"
+                         [class.text-danger]="number.type === 'damage'"
+                         [class.text-success]="number.type === 'heal'">
+                      <span *ngIf="number.type === 'damage'">-{{ number.value }}</span>
+                      <span *ngIf="number.type === 'heal'">+{{ number.value }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow border-0 mb-4">
+        <div class="card-header bg-header text-white text-center py-3">
+          <h5 class="mb-0">Ações de Combate</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <button class="btn btn-danger btn-lg w-100"
+                      [disabled]="battleState.currentTurn !== 'player' || isProcessingTurn"
+                      (click)="playerAction('attack')">
+                Ataque Básico
+              </button>
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-warning btn-lg w-100"
+                      [disabled]="battleState.currentTurn !== 'player' || isProcessingTurn || !isSpecialAttackAvailable"
+                      (click)="playerAction('special-attack')">
+                Ataque Especial
+                <div *ngIf="!isSpecialAttackAvailable && battleState.player.specialAttackCooldown > 0" class="small">
+                  ({{ battleState.player.specialAttackCooldown }} turnos)
+                </div>
+              </button>
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-success btn-lg w-100"
+                      [disabled]="battleState.currentTurn !== 'player' || isProcessingTurn"
+                      (click)="playerAction('heal')">
+                Curar
+              </button>
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-lg w-100 give-up-btn"
+                      [disabled]="battleState.currentTurn !== 'player' || isProcessingTurn"
+                      (click)="playerAction('give-up')">
+                Desistir
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow border-0">
+        <div class="card-header bg-header text-white py-3 position-relative">
+          <div class="text-center">
+            <h5 class="mb-0">Log de Batalha</h5>
+          </div>
+          <button class="btn btn-outline-light btn-sm position-absolute" style="top: 50%; right: 15px; transform: translateY(-50%);" (click)="toggleLog()">
+            <span class="d-none d-md-inline">{{ showLog ? 'Minimizar' : 'Ver Detalhes' }}</span>
+            <span class="d-md-none">{{ showLog ? '−' : '+' }}</span>
+          </button>
+        </div>
+
+        <div class="card-body" [class.collapse]="!showLog" [class.show]="showLog">
+          <div class="overflow-auto log-container">
+            <div class="mb-2" *ngFor="let entry of battleState.battleLog; let i = index">
+              <div class="alert alert-sm mb-1 py-1 px-2"
+                   [class.alert-info]="entry.actor === 'player'"
+                   [class.alert-danger]="entry.actor === 'enemy'">
+                <small><strong>Turno {{ entry.turn }}:</strong> {{ entry.message }}</small>
+              </div>
+            </div>
+            <div *ngIf="battleState.battleLog.length === 0" class="text-muted text-center">
+              <small>Nenhuma ação ainda...</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="gameState === 'result' && battleResult" class="container-fluid bg-cream min-vh-100 py-2">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-header text-white text-center py-3">
+          <h1 class="h2 mb-0">Batalha FPF</h1>
+        </div>
+
+        <div class="card-body p-4 text-center">
+          <div class="mb-4">
+            <h2 *ngIf="battleResult.winner === 'player'" class="text-success">Vitória!</h2>
+            <h2 *ngIf="battleResult.winner === 'enemy'" class="text-danger">Derrota!</h2>
+          </div>
+
+          <div class="row justify-content-center mb-4">
+            <div class="col-md-8">
+              <div class="card bg-light">
+                <div class="card-body">
+                  <div class="row text-start">
+                    <div class="col-sm-6 mb-2">
+                      <strong>Jogador:</strong> {{ playerName }}
+                    </div>
+                    <div class="col-sm-6 mb-2">
+                      <strong>Inimigo:</strong> {{ battleResult.enemy }}
+                    </div>
+                    <div class="col-sm-6 mb-2">
+                      <strong>Turnos:</strong> {{ battleResult.turnsUsed }}
+                    </div>
+                    <div class="col-sm-6 mb-2">
+                      <strong>Vida Restante:</strong> {{ battleResult.playerHealthRemaining }}/100
+                    </div>
+                    <div class="col-12 text-center" *ngIf="battleResult.winner === 'player'">
+                      <h4 class="text-warning mb-0">
+                        <strong>Pontos: {{ battleResult.points }}</strong>
+                      </h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-grid gap-3 d-md-block">
+            <button class="btn btn-primary btn-lg me-md-3" (click)="restartGame()">
+              Jogar Novamente
+            </button>
+            <a routerLink="/ranking" class="btn btn-warning btn-lg">
+              Ver Ranking
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

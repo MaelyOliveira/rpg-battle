@@ -1,0 +1,130 @@
+<div class="container-fluid bg-cream min-vh-100 py-2">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-header text-white text-center py-3">
+          <h1 class="h2 mb-0">Regras do Jogo</h1>
+        </div>
+
+        <div class="card-body p-4">
+          <section class="mb-4">
+            <h3 class="rules-subtitle mb-3">Objetivo</h3>
+            <p class="text-muted">O objetivo é derrotar o inimigo reduzindo seus pontos de vida a zero antes que ele faça o mesmo com você.</p>
+          </section>
+
+          <section class="mb-4">
+            <h3 class="rules-subtitle mb-3">Sistema de Turnos</h3>
+            <p class="text-muted">O jogo é baseado em turnos. Você executa uma ação, depois o inimigo executa automaticamente.</p>
+            <ul class="text-muted">
+              <li>Ambos começam com <strong>100 pontos de vida</strong></li>
+              <li>Cada turno você pode escolher uma das ações disponíveis</li>
+            </ul>
+          </section>
+
+          <section class="mb-4">
+            <h3 class="rules-subtitle mb-3">Ações do Jogador</h3>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="card border-danger h-100">
+                  <div class="card-body">
+                    <h5 class="card-title text-danger">Ataque Básico</h5>
+                    <p class="card-text text-muted">Causa 5-10 pontos de dano ao inimigo.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card border-warning h-100">
+                  <div class="card-body">
+                    <h5 class="card-title text-warning">Ataque Especial</h5>
+                    <p class="card-text text-muted">
+                      Causa 10-20 pontos de dano.<br>
+                      <small>• Recarga em 2 turnos</small><br>
+                      <small>• 50% de chance do inimigo não atacar no próximo turno</small>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card border-success h-100">
+                  <div class="card-body">
+                    <h5 class="card-title text-success">Curar</h5>
+                    <p class="card-text text-muted">Recupera 5-15 pontos de vida.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card border-secondary h-100">
+                  <div class="card-body">
+                    <h5 class="card-title text-secondary">Desistir</h5>
+                    <p class="card-text text-muted">Finaliza o jogo com derrota imediata.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="mb-4">
+            <h3 class="rules-subtitle mb-3">Ações do Inimigo</h3>
+            <ul class="text-muted">
+              <li><strong>Ataque Básico:</strong> 6-12 pontos de dano</li>
+              <li><strong>Ataque Especial:</strong> 8-18 pontos de dano (automático a cada 3 turnos)</li>
+            </ul>
+          </section>
+
+          <section class="mb-4">
+            <h3 class="rules-subtitle mb-3">Barras de Vida</h3>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="bg-light rounded p-2">
+                  <div class="progress">
+                    <div class="progress-bar bg-success health-example-high"></div>
+                  </div>
+                  <small class="text-muted">Verde: ≥ 50% vida</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="bg-light rounded p-2">
+                  <div class="progress">
+                    <div class="progress-bar bg-warning health-example-medium"></div>
+                  </div>
+                  <small class="text-muted">Amarelo: 20-49% vida</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="bg-light rounded p-2">
+                  <div class="progress">
+                    <div class="progress-bar bg-danger health-example-low"></div>
+                  </div>
+                  <small class="text-muted">Vermelho: < 20% vida</small>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="mb-4">
+            <h3 class="rules-subtitle mb-3">Pontuação</h3>
+            <p class="text-muted">
+              A pontuação final é calculada pela fórmula:<br>
+              <strong>(Pontos de vida restantes × 1000) ÷ Número de turnos</strong>
+            </p>
+          </section>
+
+          <div class="text-center mt-4">
+            <div class="d-grid gap-2 d-md-block">
+              <button class="btn btn-success btn-lg me-md-3 mb-2" routerLink="/game">
+                Começar a Jogar
+              </button>
+              <button class="btn btn-secondary btn-lg" routerLink="/home">
+                Voltar ao Menu
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
